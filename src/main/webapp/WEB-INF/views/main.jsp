@@ -13,7 +13,7 @@
 </head>
 <body>
 
-<h2>🎰 로또 번호 생성기 (JSP)</h2>
+<h2>로또 번호 생성기 (JSP)</h2>
 
 <!-- 몇 세트의 로또를 만들지 입력 -->
 <label>몇 세트? 
@@ -24,7 +24,7 @@
 <!-- 만들어진 로또 번호를 보여주는 영역 -->
 <div id="lottoArea"></div>
 
-<h3>🎯 당첨 번호 입력 (6개)</h3>
+<h3>당첨 번호 입력 (6개)</h3>
 <!-- 당첨 번호 6개를 입력하는 곳 -->
 <div id="winInputs">
   <input type="number" class="winNum" min="1" max="45">
@@ -109,23 +109,23 @@ function checkResults() {
   // 중복 없이 6개인지 체크
   const uniqueWin = new Set(winNums);
   if (uniqueWin.size !== 6) {
-    resultArea.innerHTML = "❗당첨 번호는 중복 없이 6개를 입력하세요.";
+    resultArea.innerHTML = "당첨 번호는 중복 없이 6개를 입력하세요.";
     return;
   }
   // 1~45 범위 체크
   for (let n of winNums) {
     if (n < 1 || n > 45) {
-      resultArea.innerHTML = "❗번호는 1~45 사이여야 합니다.";
+      resultArea.innerHTML = "번호는 1~45 사이여야 합니다.";
       return;
     }
   }
   // 로또 번호 생성된 게 없을 때 체크
   if (lottoSets.length === 0) {
-    resultArea.innerHTML = "❗먼저 로또 번호를 생성하세요.";
+    resultArea.innerHTML = "먼저 로또 번호를 생성하세요.";
     return;
   }
   const winSet = new Set(winNums); // 당첨 번호를 Set으로
-  let resultHTML = "<h3>📊 결과</h3>";
+  let resultHTML = "<h3>결과</h3>";
   // 각 로또 세트별로 일치 개수와 등수 계산해서 출력
   for (let i = 0; i < lottoSets.length; i++) {
     const my = lottoSets[i];
@@ -133,9 +133,9 @@ function checkResults() {
     const match = my.filter(n => winSet.has(n)).length;
     // 일치 개수에 따라 등수 정하기
     let rank;
-    if (match === 6) rank = "🥇 1등";
-    else if (match === 5) rank = "🥈 2등";
-    else if (match === 4) rank = "🥉 3등";
+    if (match === 6) rank = "1등";
+    else if (match === 5) rank = "2등";
+    else if (match === 4) rank = "3등";
     else if (match === 3) rank = "4등";
     else if (match === 2) rank = "5등";
     else rank = "꽝";
